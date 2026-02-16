@@ -1,0 +1,362 @@
+/* ============================================
+   Card Component Styles
+   ============================================ */
+
+.card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.card:focus-within {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -1px;
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 0;
+}
+
+/* Card Badge */
+.card-badge {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+}
+
+.card-badge.pending {
+    background-color: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.card-badge.pass {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.card-badge.fail {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.card-badge.warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Card Body */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.card-status {
+    margin: 0;
+    color: var(--gray-600);
+    font-size: var(--font-size-sm);
+}
+
+/* Card Details (Hidden by default, shown when expanded) */
+.card-details {
+    background: var(--gray-50);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--primary-color);
+    margin-top: var(--spacing-md);
+}
+
+.card-details.hidden {
+    display: none;
+}
+
+/* Details list items */
+.detail-item {
+    padding: var(--spacing-sm) 0;
+    font-size: var(--font-size-sm);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    display: block;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-xs);
+}
+
+.detail-value {
+    display: block;
+    color: var(--gray-700);
+    margin-left: var(--spacing-md);
+    word-break: break-all;
+}
+
+.detail-value.error {
+    color: var(--error-color);
+    font-weight: 500;
+}
+
+.detail-value.success {
+    color: var(--success-color);
+    font-weight: 500;
+}
+
+.detail-value.warning {
+    color: var(--warning-color);
+    font-weight: 500;
+}
+
+/* Card Statistics */
+.card-stat {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: var(--spacing-md) 0;
+}
+
+/* Pass/Fail States */
+.card.pass {
+    border-left: 4px solid var(--success-color);
+}
+
+.card.pass .card-header {
+    border-bottom-color: #d1fae5;
+}
+
+.card.pass .card-title {
+    color: #065f46;
+}
+
+.card.fail {
+    border-left: 4px solid var(--error-color);
+}
+
+.card.fail .card-header {
+    border-bottom-color: #fee2e2;
+}
+
+.card.fail .card-title {
+    color: #7f1d1d;
+}
+
+.card.warning {
+    border-left: 4px solid var(--warning-color);
+}
+
+.card.warning .card-header {
+    border-bottom-color: #fef3c7;
+}
+
+.card.warning .card-title {
+    color: #78350f;
+}
+
+/* Card Icons (Emoji or SVG) */
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Expandable Card */
+.card.expandable .card-details {
+    cursor: pointer;
+}
+
+.card.expandable .card-details:hover {
+    background: var(--gray-100);
+}
+
+/* Responsive card adjustments */
+@media (max-width: 640px) {
+    .card {
+        min-height: auto;
+        padding: var(--spacing-md);
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card-badge {
+        align-self: flex-start;
+    }
+}
+
+/* Dense card variant */
+.card.dense {
+    padding: var(--spacing-md);
+    min-height: auto;
+}
+
+.card.dense .card-header {
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+}
+
+.card.dense .card-title {
+    font-size: var(--font-size-base);
+}
+
+.card.dense .card-body {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Large card variant */
+.card.large {
+    padding: var(--spacing-2xl);
+    min-height: 320px;
+}
+
+.card.large .card-title {
+    font-size: var(--font-size-2xl);
+}
+
+/* Card Group (Multiple cards together) */
+.card-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .card-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* List within cards */
+.card-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.card-list-item {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--gray-200);
+    font-size: var(--font-size-sm);
+}
+
+.card-list-item:last-child {
+    border-bottom: none;
+}
+
+.card-list-item:before {
+    content: "▸ ";
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-right: var(--spacing-sm);
+}
+
+/* Dark mode card styles */
+@media (prefers-color-scheme: dark) {
+    .card {
+        background: var(--gray-100);
+        border-color: var(--gray-200);
+    }
+
+    .card:hover {
+        background: var(--gray-200);
+    }
+
+    .card-header {
+        border-bottom-color: var(--gray-200);
+    }
+
+    .card-details {
+        background: var(--gray-200);
+        border-left-color: var(--primary-color);
+    }
+
+    .detail-item {
+        border-bottom-color: var(--gray-200);
+    }
+
+    .detail-label {
+        color: var(--gray-800);
+    }
+
+    .detail-value {
+        color: var(--gray-700);
+    }
+}
+
+/* Accessibility: High contrast mode */
+@media (prefers-contrast: more) {
+    .card {
+        border: 2px solid var(--gray-700);
+        background: var(--white);
+    }
+
+    .card-header {
+        border-bottom-width: 2px;
+        border-bottom-color: var(--gray-700);
+    }
+
+    .card.pass {
+        border-left-width: 6px;
+        border-left-color: var(--success-color);
+    }
+
+    .card.fail {
+        border-left-width: 6px;
+        border-left-color: var(--error-color);
+    }
+}
+
+/* Print styles for cards */
+@media print {
+    .card {
+        page-break-inside: avoid;
+        border: 1px solid var(--gray-300);
+        box-shadow: none;
+    }
+
+    .card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .card-badge {
+        border: 1px solid var(--gray-700);
+        color: var(--gray-900);
+    }
+}

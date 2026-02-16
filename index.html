@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A professional accessibility auditor for analyzing website WCAG compliance">
+    <meta name="author" content="Accessibility Auditor Team">
+    <title>Hyper-Local Accessibility Auditor</title>
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/grid.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1 class="app-title">Accessibility Auditor</h1>
+                    <p class="app-subtitle">Professional WCAG Compliance Analysis</p>
+                </div>
+                <nav class="header-nav" aria-label="Main navigation">
+                    <button id="downloadBtn" class="btn btn-secondary" aria-label="Download report">
+                        Download Report
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary" aria-label="Reset auditor">
+                        Reset
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="container">
+
+            <!-- Input Section -->
+            <section class="input-section" aria-labelledby="upload-heading">
+                <h2 id="upload-heading">Analyze Your Website</h2>
+                <p class="section-description">
+                    Upload an HTML file to analyze accessibility issues including contrast problems,
+                    missing alt-text, and readability metrics.
+                </p>
+                
+                <div class="upload-form">
+                    <div class="file-input-wrapper">
+                        <input
+                            type="file"
+                            id="htmlUpload"
+                            accept=".html"
+                            aria-label="Select HTML file to audit"
+                            class="file-input"
+                        />
+                        <label for="htmlUpload" class="file-label">
+                            <span class="file-icon">📄</span>
+                            <span>Choose HTML File</span>
+                        </label>
+                    </div>
+                    
+                    <button
+                        id="scanBtn"
+                        class="btn btn-primary"
+                        aria-label="Start accessibility scan"
+                        disabled
+                    >
+                        Scan Website
+                    </button>
+                </div>
+                
+                <div id="fileInfo" class="file-info" aria-live="polite"></div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state hidden" aria-hidden="true">
+                <div class="spinner"></div>
+                <p>Analyzing website...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden" role="alert" aria-live="assertive"></div>
+
+            <!-- Results Dashboard -->
+            <section id="resultsDashboard" class="results-dashboard hidden" aria-labelledby="results-heading">
+                <h2 id="results-heading">Audit Results</h2>
+                
+                <!-- Summary Stats -->
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Overall Score</span>
+                        <span id="overallScore" class="stat-value">--</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Issues Found</span>
+                        <span id="issuesCount" class="stat-value">--</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Critical Issues</span>
+                        <span id="criticalCount" class="stat-value">--</span>
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="cards-grid">
+                    
+                    <!-- Alt Text Card -->
+                    <div class="card" id="altCard" role="region" aria-label="Alt text audit results">
+                        <div class="card-header">
+                            <h3 class="card-title">Alt Text Analysis</h3>
+                            <span class="card-badge pending">Pending</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-status">Analyzing images...</p>
+                        </div>
+                        <div id="altDetails" class="card-details hidden"></div>
+                    </div>
+
+                    <!-- Contrast Card -->
+                    <div class="card" id="contrastCard" role="region" aria-label="Contrast audit results">
+                        <div class="card-header">
+                            <h3 class="card-title">Contrast Ratio</h3>
+                            <span class="card-badge pending">Pending</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-status">Checking contrast...</p>
+                        </div>
+                        <div id="contrastDetails" class="card-details hidden"></div>
+                    </div>
+
+                    <!-- Readability Card -->
+                    <div class="card" id="readabilityCard" role="region" aria-label="Readability audit results">
+                        <div class="card-header">
+                            <h3 class="card-title">Readability Score</h3>
+                            <span class="card-badge pending">Pending</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-status">Computing score...</p>
+                        </div>
+                        <div id="readabilityDetails" class="card-details hidden"></div>
+                    </div>
+
+                    <!-- Semantic HTML Card -->
+                    <div class="card" id="semanticCard" role="region" aria-label="Semantic HTML audit results">
+                        <div class="card-header">
+                            <h3 class="card-title">Semantic HTML</h3>
+                            <span class="card-badge pending">Pending</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-status">Checking structure...</p>
+                        </div>
+                        <div id="semanticDetails" class="card-details hidden"></div>
+                    </div>
+
+                    <!-- Form Labels Card -->
+                    <div class="card" id="formCard" role="region" aria-label="Form labels audit results">
+                        <div class="card-header">
+                            <h3 class="card-title">Form Labels</h3>
+                            <span class="card-badge pending">Pending</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-status">Analyzing forms...</p>
+                        </div>
+                        <div id="formDetails" class="card-details hidden"></div>
+                    </div>
+
+                    <!-- Heading Structure Card -->
+                    <div class="card" id="headingCard" role="region" aria-label="Heading structure audit results">
+                        <div class="card-header">
+                            <h3 class="card-title">Heading Structure</h3>
+                            <span class="card-badge pending">Pending</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-status">Checking hierarchy...</p>
+                        </div>
+                        <div id="headingDetails" class="card-details hidden"></div>
+                    </div>
+
+                </div>
+
+                <!-- Detailed Report Section -->
+                <section class="detailed-report" aria-labelledby="detailed-heading">
+                    <h2 id="detailed-heading">Detailed Audit Log</h2>
+                    <div id="auditLog" class="audit-log">
+                        <!-- Dynamically populated -->
+                    </div>
+                </section>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2024 Accessibility Auditor. Helping make the web accessible to everyone.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script defer src="js/contrastChecker.js"></script>
+    <script defer src="js/readability.js"></script>
+    <script defer src="js/altTextChecker.js"></script>
+    <script defer src="js/auditor.js"></script>
+    <script defer src="js/export.js"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/app.js"></script>
+
+</body>
+</html>

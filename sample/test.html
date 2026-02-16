@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample E-Commerce Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .sidebar {
+            float: left;
+            width: 20%;
+            background: white;
+            padding: 15px;
+            margin-right: 20px;
+        }
+
+        .content {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #f9f9f9;
+        }
+
+        /* Intentional accessibility issues for testing */
+        .low-contrast-text {
+            color: #777;
+            background: #888;
+            padding: 10px;
+        }
+
+        .tiny-text {
+            font-size: 8px;
+        }
+
+        .decorative-image {
+            width: 100px;
+            height: 100px;
+            background: #ccc;
+            display: inline-block;
+        }
+
+        footer {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>TechStore - Your One-Stop Tech Shop</h1>
+    <p>Welcome to our online store with the latest gadgets and electronics</p>
+</header>
+
+<!-- Main Content -->
+<div class="content">
+
+    <!-- MISSING H2 - Goes directly to H3 -->
+    <h3>Featured Products</h3>
+
+    <!-- Low contrast text issue -->
+    <div class="low-contrast-text">
+        <p>This text has poor contrast - it's hard to read!</p>
+    </div>
+
+    <!-- Product Grid with accessibility issues -->
+    <div class="product-grid">
+        
+        <!-- Product 1: Missing alt text -->
+        <div class="product-card">
+            <img src="laptop.jpg" />
+            <h4>Laptop Pro</h4>
+            <p>High-performance laptop for professionals</p>
+            <p style="color: #888;">Price: $999</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Product 2: Inadequate alt text -->
+        <div class="product-card">
+            <img src="phone.jpg" alt="image" />
+            <h4>SmartPhone X</h4>
+            <p>Latest flagship smartphone with amazing camera</p>
+            <p style="color: #888;">Price: $799</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- Product 3: Good alt text -->
+        <div class="product-card">
+            <img src="headphones.jpg" alt="Premium noise-cancelling wireless headphones in black" />
+            <h4>AudioMax Headphones</h4>
+            <p>Premium noise-cancelling wireless headphones</p>
+            <p style="color: #888;">Price: $299</p>
+            <button>Add to Cart</button>
+        </div>
+
+    </div>
+
+    <!-- Form without proper labels -->
+    <h2>Newsletter Signup</h2>
+    <div>
+        <input type="email" placeholder="Enter email" />
+        <input type="checkbox" /> Subscribe to updates
+        <button>Subscribe</button>
+    </div>
+
+    <!-- Decorative image -->
+    <p>
+        <span class="decorative-image"></span>
+        <span style="font-size: 12px; color: #999;">Decorative spacer</span>
+    </p>
+
+    <!-- Small text that might be hard to read -->
+    <div class="tiny-text">
+        <p>Store hours: Monday-Friday 9AM-6PM, Saturday 10AM-4PM, Closed Sundays</p>
+    </div>
+
+    <!-- Very long paragraph - readability issue -->
+    <p>
+        Welcome to our comprehensive guide on selecting the perfect electronic device for your specific needs and requirements. 
+        In today's rapidly evolving technological landscape, the decision to purchase a new gadget can be quite overwhelming, 
+        particularly when you consider the multitudinous options available in the marketplace. This lengthy paragraph exemplifies 
+        the type of dense, complex text that might pose readability challenges for users with cognitive disabilities or those 
+        simply seeking more straightforward, accessible communication. We recommend breaking such extensive passages into shorter, 
+        more digestible segments with clear headings and bulleted lists.
+    </p>
+
+    <!-- List without proper semantics -->
+    <div>
+        <div>- Free shipping on orders over $50</div>
+        <div>- 30-day money-back guarantee</div>
+        <div>- 24/7 customer support</div>
+        <div>- Secure encrypted checkout</div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 TechStore. All rights reserved.</p>
+    <div>
+        <span onclick="alert('About')">About Us</span> |
+        <span onclick="alert('Contact')">Contact</span> |
+        <span onclick="alert('Terms')">Terms of Service</span>
+    </div>
+    <p class="tiny-text">Fine print: Please read all conditions carefully</p>
+</footer>
+
+</body>
+</html>
